@@ -1,0 +1,6 @@
+{
+  "name": "Portal Desa Bojonggaok",
+  "description": "Portal resmi Desa Bojonggaok dengan Dashboard Admin interaktif, sistem arsip dinamis, pendataan penduduk, dan galeri desa berbasis Server-Side API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

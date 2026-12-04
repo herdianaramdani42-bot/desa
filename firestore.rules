@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for validating formats
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidFileId(id) {
+      return id is string && id.size() <= 256 && id.matches('^[a-zA-Z0-9_.\\-]+$');
+    }
+
+    // Village profile document rules
+    match /village/profile {
+      allow read, write: if true;
+    }
+
+    // Perangkat rules
+    match /perangkat/{perangkatId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(perangkatId);
+    }
+
+    // Dusun rules
+    match /dusun/{dusunId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(dusunId);
+    }
+
+    // Galeri rules
+    match /galeri/{galeriId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(galeriId);
+    }
+
+    // Surat rules
+    match /surat/{suratId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(suratId);
+    }
+
+    // Arsip rules
+    match /arsip/{arsipId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(arsipId);
+    }
+
+    // Complaints rules
+    match /complaints/{complaintId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(complaintId);
+    }
+
+    // Services rules
+    match /services/{serviceId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(serviceId);
+    }
+
+    // Residents rules
+    match /residents/{residentId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidId(residentId);
+    }
+
+    // Uploaded files rules
+    match /uploaded_files/{fileId} {
+      allow list: if true;
+      allow get, create, update, delete: if isValidFileId(fileId);
+    }
+  }
+}

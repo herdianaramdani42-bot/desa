@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "VillageProfile": {
+      "title": "VillageProfile",
+      "description": "General profile information of the village including Kades, stats, and text descriptors.",
+      "type": "object",
+      "properties": {
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "workHours": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "aboutText1": { "type": "string" },
+        "aboutText2": { "type": "string" },
+        "visionText": { "type": "string" },
+        "profilImage": { "type": "string" },
+        "heroImage": { "type": "string" },
+        "isCustomized": { "type": "boolean" },
+        "lastUpdated": { "type": "string" },
+        "kades": { "type": "object" },
+        "statistics": { "type": "object" }
+      },
+      "required": ["address", "phone", "email", "workHours"]
+    },
+    "Perangkat": {
+      "title": "Perangkat",
+      "description": "Staff and apparatus representation of the village.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "photo": { "type": "string" },
+        "photoPosition": { "type": "string" }
+      },
+      "required": ["id", "name", "role"]
+    },
+    "Dusun": {
+      "title": "Dusun",
+      "description": "Hamlet leaders and division representatives.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "photo": { "type": "string" },
+        "photoPosition": { "type": "string" }
+      },
+      "required": ["id", "name", "role"]
+    },
+    "GaleriItem": {
+      "title": "GaleriItem",
+      "description": "Store image URLs and records for the village gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string" }
+      },
+      "required": ["id", "url"]
+    },
+    "Letter": {
+      "title": "Letter",
+      "description": "Records representing official subaltern and outgoing/incoming emails.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nomor": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "jenis": { "type": "string" },
+        "perihal": { "type": "string" },
+        "pengirim": { "type": "string" },
+        "keterangan": { "type": "string" },
+        "files": { "type": "array" },
+        "residentId": { "type": "string" }
+      },
+      "required": ["id", "nomor", "tanggal", "jenis", "perihal", "pengirim"]
+    },
+    "ArchiveDocument": {
+      "title": "ArchiveDocument",
+      "description": "Documents representing regulatory archive decisions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "kategori": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "nomor": { "type": "string" },
+        "judul": { "type": "string" },
+        "deskripsi": { "type": "string" },
+        "files": { "type": "array" }
+      },
+      "required": ["id", "kategori", "tanggal", "nomor", "judul"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Public complaints or inquiries submitted via the platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "files": { "type": "array" }
+      },
+      "required": ["id", "name", "phone", "subject", "content", "status"]
+    },
+    "GovernmentService": {
+      "title": "GovernmentService",
+      "description": "Public integrated government services displayed on the portal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "iconName"]
+    },
+    "Resident": {
+      "title": "Resident",
+      "description": "Village resident demographic and identity records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nik": { "type": "string" },
+        "name": { "type": "string" },
+        "gender": { "type": "string" },
+        "birthPlace": { "type": "string" },
+        "birthDate": { "type": "string" },
+        "religion": { "type": "string" },
+        "education": { "type": "string" },
+        "occupation": { "type": "string" },
+        "maritalStatus": { "type": "string" },
+        "address": { "type": "string" },
+        "rt": { "type": "string" },
+        "rw": { "type": "string" },
+        "dusun": { "type": "string" }
+      },
+      "required": ["id", "nik", "name", "gender", "birthPlace", "birthDate", "address", "dusun"]
+    },
+    "UploadedFile": {
+      "title": "UploadedFile",
+      "description": "Backup storage of uploaded files in base64 format.",
+      "type": "object",
+      "properties": {
+        "filename": { "type": "string" },
+        "base64Data": { "type": "string" }
+      },
+      "required": ["filename", "base64Data"]
+    }
+  },
+  "firestore": {
+    "village/profile": {
+      "schema": "VillageProfile",
+      "description": "Central village configuration parameters."
+    },
+    "perangkat/{perangkatId}": {
+      "schema": "Perangkat",
+      "description": "The listing of village officers."
+    },
+    "dusun/{dusunId}": {
+      "schema": "Dusun",
+      "description": "The listing of hamlet heads."
+    },
+    "galeri/{galeriId}": {
+      "schema": "GaleriItem",
+      "description": "Store gallery assets."
+    },
+    "surat/{suratId}": {
+      "schema": "Letter",
+      "description": "Centralized official document tracking."
+    },
+    "arsip/{arsipId}": {
+      "schema": "ArchiveDocument",
+      "description": "Archive documents database."
+    },
+    "complaints/{complaintId}": {
+      "schema": "Complaint",
+      "description": "Store reports/feedback from citizens."
+    },
+    "services/{serviceId}": {
+      "schema": "GovernmentService",
+      "description": "Public services offered by the village."
+    },
+    "residents/{residentId}": {
+      "schema": "Resident",
+      "description": "Village residents directory."
+    },
+    "uploaded_files/{fileId}": {
+      "schema": "UploadedFile",
+      "description": "Uploaded file backups."
+    }
+  }
+}
